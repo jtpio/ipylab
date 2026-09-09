@@ -1,23 +1,15 @@
 // Copyright (c) ipylab contributors
 // Distributed under the terms of the Modified BSD License.
 
-import {
-  ISerializers,
-  unpack_models,
-  WidgetModel
-} from '@jupyter-widgets/base';
-import { CommandRegistry } from '@lumino/commands';
-import { MODULE_NAME, MODULE_VERSION } from '../version';
 import { INotebookTracker } from '@jupyterlab/notebook';
 import { ToolbarButton } from '@jupyterlab/apputils';
-import { Widget } from '@lumino/widgets';
-import { LabIcon } from '@jupyterlab/ui-components';
 import { Toolbar } from '@jupyterlab/ui-components';
-import { ObservableMap } from '@jupyterlab/observables';
+import { IpylabModel } from './ipylab';
+import { Widget } from '@lumino/widgets';
 
 interface IToolbarButtonOptions {
   name: string;
-  execute: string;
+  commandId: string;
   args: any;
   icon: string;
   iconClass: string;
@@ -28,60 +20,39 @@ interface IToolbarButtonOptions {
 }
 
 /**
- * The model for a command registry.
+ * The model for a custom toolbar button.
  */
-export class CustomToolbarModel extends WidgetModel {
+export class CustomToolbarModel extends IpylabModel {
   /**
    * The default attributes.
    */
   defaults(): any {
     return {
       ...super.defaults(),
-      _model_name: CustomToolbarModel.model_name,
-      _model_module: CustomToolbarModel.model_module,
-      _model_module_version: CustomToolbarModel.model_module_version
+      _model_name: 'CustomToolbarModel'
     };
   }
 
-  /**
-   * Initialize a CustomToolbarModel instance.
-   *
-   * @param attributes The base attributes.
-   * @param options The initialization options.
-   */
-  initialize(attributes: any, options: any): void {
-    super.initialize(attributes, options);
-    this.on('msg:custom', this._onMessage.bind(this));
-  }
-
-  /**
-   * Handle a custom message from the backend.
-   *
-   * @param msg The message to handle.
-   */
-  private async _onMessage(msg: any): Promise<void> {
-    switch (msg.func) {
+  async operation(
+    op: string,
+    payload: any,
+    buffers?: ArrayBuffer[] | ArrayBufferView[]
+  ): Promise<any> {
+    switch (op) {
       case 'addToolbarButton': {
-        await this.addToolbarButton(msg.payload);
-        break;
+        return await this.addToolbarButton(payload);
       }
-
-      case 'removeToolbarButton': {
-        await this.removeToolbarButton(msg.payload['name']);
-        break;
-      }
-
       default:
-        break;
+        return await super.operation(op, payload, buffers);
     }
   }
 
   private async addToolbarButton(
     options: IToolbarButtonOptions
-  ): Promise<void> {
+  ): Promise<ToolbarButton> {
     const {
       name,
-      execute,
+      commandId,
       args,
       icon,
       iconClass,
@@ -91,28 +62,11 @@ export class CustomToolbarModel extends WidgetModel {
       className
     } = options;
 
-    if (Private.customToolbarButtons.has(name)) {
-      console.log("button '" + name + "' already exists.");
-      return;
-    }
-
-    let labIcon: LabIcon = null;
-    if (icon) {
-      if (icon.startsWith('IPY_MODEL_')) {
-        labIcon = (await unpack_models(icon, this.widget_manager))?.labIcon;
-      } else {
-        labIcon = LabIcon.resolve({ icon });
-      }
-      if (!labIcon) {
-        console.log('icon ' + icon + ' not found');
-      }
-    }
-
     const button = new ToolbarButton({
-      icon: labIcon,
+      icon: icon,
       iconClass: iconClass,
       onClick: () => {
-        this.commands.execute(execute, args);
+        IpylabModel.app.commands.execute(commandId, args);
       },
       tooltip: tooltip,
       label: label
@@ -121,53 +75,15 @@ export class CustomToolbarModel extends WidgetModel {
     if (className) {
       className.split(/\s+/).forEach(button.addClass.bind(button));
     }
-    if (this.toolbar.insertAfter(after, name, button as Widget)) {
+    if (this.toolbar.insertAfter(after, name, button)) {
       console.log("button '" + name + "' has been added.");
     }
-    Private.customToolbarButtons.set(name, button);
-
-    this._sendToolbarButtonList();
+    return button;
   }
 
-  private async removeToolbarButton(name: string): Promise<void> {
-    const button = Private.customToolbarButtons.get(name);
-    if (button === undefined) {
-      console.log("unknown button '" + name + "'.");
-    } else {
-      button.parent = null;
-      Private.customToolbarButtons.delete(name);
-    }
-    this._sendToolbarButtonList();
+  private get toolbar(): Toolbar<Widget> {
+    return IpylabModel.notebookTracker.currentWidget.toolbar as any;
   }
-
-  private _sendToolbarButtonList(): void {
-    this.set('_toolbar_buttons', Private.customToolbarButtons.keys());
-    this.save_changes();
-  }
-
-  private get commands(): CommandRegistry {
-    return CustomToolbarModel.commands;
-  }
-
-  private get toolbar(): Toolbar {
-    return CustomToolbarModel.notebookTracker.currentWidget.toolbar;
-  }
-
-  static serializers: ISerializers = {
-    ...WidgetModel.serializers
-  };
-
-  static model_name = 'CustomToolbarModel';
-  static model_module = MODULE_NAME;
-  static model_module_version = MODULE_VERSION;
 
   static notebookTracker: INotebookTracker;
-  static commands: CommandRegistry;
-}
-
-/**
- * A namespace for private data
- */
-namespace Private {
-  export const customToolbarButtons = new ObservableMap<ToolbarButton>();
 }

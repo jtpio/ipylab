@@ -1,0 +1,2 @@
+jupyterlab_widgets @ https://github.com/fleming79/ipylab/releases/download/v2.0.9/jupyterlab_widgets-3.0.16-py3-none-any.whl#sha256:f26f773da8f38938f74bbe7475b65b2c5c02677e6c4a0170b4676bc981f8b184
+ipywidgets @ https://github.com/fleming79/ipylab/releases/download/v2.0.20/ipywidgets-8.1.8-py3-none-any.whl#sha256:5e4a8735b43b60a3ee4e324f7beed4dd858543cd7fe47f543e71bb26efb5df6e

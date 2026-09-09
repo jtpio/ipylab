@@ -1,10 +1,8 @@
 // Copyright (c) ipylab contributors
 // Distributed under the terms of the Modified BSD License.
 
+import { DOMWidgetModel, DOMWidgetView } from '@jupyter-widgets/base';
 import { LabIcon } from '@jupyterlab/ui-components';
-
-import { DOMWidgetView, DOMWidgetModel } from '@jupyter-widgets/base';
-
 import { MODULE_NAME, MODULE_VERSION } from '../version';
 
 export class IconView extends DOMWidgetView {
@@ -35,15 +33,15 @@ export class IconModel extends DOMWidgetModel {
   /**
    * The default attributes.
    */
-  defaults(): any {
+  defaults(): Backbone.ObjectHash {
     return {
       ...super.defaults(),
-      _model_name: IconModel.model_name,
-      _model_module: IconModel.model_module,
-      _model_module_version: IconModel.model_module_version,
-      _view_name: IconModel.view_name,
-      _view_module: IconModel.view_module,
-      _view_module_version: IconModel.view_module_version
+      _model_name: 'IconModel',
+      _model_module: MODULE_NAME,
+      _model_module_version: MODULE_VERSION,
+      _view_name: 'IconView',
+      _view_module: MODULE_NAME,
+      _view_module_version: MODULE_VERSION
     };
   }
 
@@ -55,6 +53,11 @@ export class IconModel extends DOMWidgetModel {
    */
   initialize(attributes: any, options: any): void {
     super.initialize(attributes, options);
+    const name = this.get('name');
+    const svgstr =
+      this.get('svgstr') ||
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><circle class="jp-icon-selectable jp-icon3" cx="12" cy="12" r="12" fill="#616161" /></svg>';
+    this._labIcon = new LabIcon({ name, svgstr });
     this.on('change:name change:svgstr', this.updateIcon);
     this.updateIcon();
   }
@@ -64,24 +67,15 @@ export class IconModel extends DOMWidgetModel {
   }
 
   /**
-   * Update the LabIcon when model chenges occur
+   * Update the LabIcon when model changes occur
    */
   updateIcon() {
-    const name = this.get('name');
-    const svgstr = this.get('svgstr');
-    if (!this._labIcon || this._labIcon.name !== name) {
-      this._labIcon = new LabIcon({ name, svgstr });
+    const svgstr: string = this.get('svgstr');
+    if (svgstr) {
+      this._labIcon.svgstr = svgstr;
+      this.trigger('change');
     }
-    this._labIcon.svgstr = svgstr;
-    this.trigger('change');
   }
 
   protected _labIcon: LabIcon;
-
-  static model_name = 'IconModel';
-  static model_module = MODULE_NAME;
-  static model_module_version = MODULE_VERSION;
-  static view_name = 'IconView';
-  static view_module = MODULE_NAME;
-  static view_module_version = MODULE_VERSION;
 }

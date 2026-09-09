@@ -1,34 +1,71 @@
 [build-system]
-requires = ["hatchling>=1.5.0", "jupyterlab>=4.1.0,<5", "hatch-nodejs-version"]
+requires = [
+  "nodejs-wheel",
+  "hatchling>=1.5.0",
+  "jupyter_builder>=1.0.2",
+  "hatch-nodejs-version>=0.3.2",
+]
 build-backend = "hatchling.build"
 
 [project]
 name = "ipylab"
 readme = "README.md"
 license = { file = "LICENSE" }
-requires-python = ">=3.8"
+requires-python = ">=3.11"
 classifiers = [
-    "Framework :: Jupyter",
-    "Framework :: Jupyter :: JupyterLab",
-    "Framework :: Jupyter :: JupyterLab :: 4",
-    "Framework :: Jupyter :: JupyterLab :: Extensions",
-    "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
-    "License :: OSI Approved :: BSD License",
-    "Programming Language :: Python",
-    "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.8",
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
-    "Programming Language :: Python :: 3.11",
-    "Programming Language :: Python :: 3.12",
+  "Framework :: Jupyter",
+  "Framework :: Jupyter :: JupyterLab",
+  "Framework :: Jupyter :: JupyterLab :: 4",
+  "Framework :: Jupyter :: JupyterLab :: Extensions",
+  "Framework :: Jupyter :: JupyterLab :: Extensions :: Prebuilt",
+  "License :: OSI Approved :: BSD License",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
+
 dependencies = [
-    "ipywidgets>=7.6.0,<9"
+  "async-kernel>=0.23,<0.24",
+  "jupyterlab>=4.5; sys_platform != 'emscripten'",
+  "ipywidgets>=8.1.8",
+  "jupyterlab_widgets>=3.0.11",
+  "typing_extensions",
+  "traitlets>=5.15.1",
 ]
 dynamic = ["version", "description", "authors", "urls", "keywords"]
 
+
+[dependency-groups]
+docs = [
+  "pip",
+  "jupyterlite_async_kernel @ git+https://github.com/fleming79/echo-kernel",
+  "bqplot",
+  "pydata-sphinx-theme",
+  "myst-parser",
+  'jupyterlite-sphinx',
+  "jupyterlite>=0.8.0",
+]
+test = ["pytest", "pre-commit", "pytest-cov", "pytest-timeout", "pytest-mock"]
+dev = [
+  "nodejs-wheel",
+  "ruff",
+  "debugpy",
+  "jupyter-builder>=1.0.2",
+  { include-group = "test" },
+]
+
+[project.scripts]
+ipylab = "ipylab:plugin_manager.hook.launch_ipylab"
+
+
 [tool.hatch.version]
 source = "nodejs"
+
+[tool.hatch.metadata]
+allow-direct-references = true
 
 [tool.hatch.metadata.hooks.nodejs]
 fields = ["description", "authors", "urls"]
@@ -39,17 +76,17 @@ exclude = [".github", "binder"]
 
 [tool.hatch.build.targets.wheel.shared-data]
 "ipylab/labextension" = "share/jupyter/labextensions/ipylab"
-"install.json" = "share/jupyter/labextensions/ipylab/install.json"
 
-[tool.hatch.build.hooks.version]
-path = "ipylab/_version.py"
+[tool.hatch.build.targets.wheel.force-include]
+"ipylab/labextension/package.json" = "ipylab/labextension/package.json"
+
 
 [tool.hatch.build.hooks.jupyter-builder]
 dependencies = ["hatch-jupyter-builder>=0.5"]
 build-function = "hatch_jupyter_builder.npm_builder"
 ensured-targets = [
-    "ipylab/labextension/static/style.js",
-    "ipylab/labextension/package.json",
+  "ipylab/labextension/static/style.js",
+  "ipylab/labextension/package.json",
 ]
 skip-if-exists = ["ipylab/labextension/static/style.js"]
 
@@ -67,12 +104,105 @@ build_dir = "ipylab/labextension"
 version_cmd = "hatch version"
 
 [tool.jupyter-releaser.hooks]
-before-build-npm = [
-    "python -m pip install 'jupyterlab>=4.1.0,<5'",
-    "jlpm",
-    "jlpm build:prod"
-]
+before-build-npm = ["pip install jupyterlab~=4.1", "jlpm", "jlpm build:prod"]
 before-build-python = ["jlpm clean:all"]
 
 [tool.check-wheel-contents]
 ignore = ["W002"]
+
+
+[tool.pytest]
+minversion = "9.0"
+xfail_strict = true
+log_cli_level = "INFO"
+log_level = "INFO"
+addopts = ["--color=yes", "--strict-markers", "--strict-config", "--capture=no"]
+testpaths = ["tests"]
+
+[tool.uv]
+required-version = ">=0.11.29"
+
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+src = ['docs']
+
+[tool.codespell]
+skip = 'yarn.lock,node_modules*,lib,.yarn*,./ipylab*'
+ignore-words-list = 'statics'
+write = true
+
+[tool.ruff.lint]
+extend-select = [
+  "B",    # flake8-bugbear
+  "I",    # isort
+  "F",    # Pyflakes
+  "ARG",  # flake8-unused-arguments
+  "C4",   # flake8-comprehensions
+  "EM",   # flake8-errmsg
+  "ICN",  # flake8-import-conventions
+  "G",    # flake8-logging-format
+  "PERF", # Perflint
+  "PGH",  # pygrep-hooks
+  "PIE",  # flake8-pie
+  "PL",   # pylint
+  "PLR",  # Refactor
+  "PT",   # flake8-pytest-style
+  "PTH",  # flake8-use-pathlib
+  "RET",  # flake8-return
+  "RUF",  # Ruff-specific
+  "SIM",  # flake8-simplify
+  "T20",  # flake8-print
+  "TRY",  # tryceratops
+  "FURB", # Refurb
+  "UP",   # pyupgrade
+  "YTT",  # flake8-2020
+  "EXE",  # flake8-executable
+  "NPY",  # NumPy specific rules
+  "PD",   # pandas-vet
+  "PYI",  # flake8-pyi
+  "TC",   # flake8-type-checking
+]
+ignore = [
+  "PLR",    # Design related pylint codes
+  "B027",   # Allow non-abstract empty methods in abstract base classes
+  "T201",   # `print` found
+  "SIM105", # Use `contextlib.suppress(ValueError)` instead of try-except-pass
+  "RUF012", # Mutable class attributes should be annotated with `typing.ClassVar`
+  "ARG001", # Unused function argument
+  "ARG002", # Unused method argument
+  "PTH123", # `open()` should be replaced by `Path.open()`
+  "UP031",  # Use format specifiers instead of percent format
+  "PT023",  # Use `@pytest.mark.skip` over `@pytest.mark.skip()`
+  "NPY002", # numpy-legacy-random
+  "RUF200", # hatch context formatting for local dist files such as "traitlets @ {root:uri}..." ref: https://github.com/astral-sh/ruff/issues/7844
+]
+[tool.ruff.format]
+docstring-code-format = true
+
+
+[tool.ruff.lint.per-file-ignores]
+"tests*" = ['ARG002', 'SLF001', 'S101', 'PLR2004']
+"*.ipynb" = ["PLC0415", 'RUF005', 'PTH118']
+
+
+[tool.basedpyright]
+include = ["ipylab"]
+reportMissingParameterType = false
+reportExplicitAny = false
+reportUnknownParameterType = false
+reportUnannotatedClassAttribute = false
+reportMissingTypeArgument = false
+reportMissingImports = false
+reportUnusedCallResult = false
+reportUninitializedInstanceVariable = false
+reportUnknownVariableType = false
+reportAny = false
+reportUnknownMemberType = false
+reportUnknownArgumentType = false
+reportImportCycles = false
+reportMissingTypeStubs = false
+reportUnusedParameter = false
+reportUnknownLambdaType = false
+reportUnsafeMultipleInheritance = false
