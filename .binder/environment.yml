@@ -2,10 +2,11 @@ name: ipylab
 channels:
 - conda-forge
 dependencies:
-- bqplot=0.12
+- bqplot
 - ipytree=0.2
 - jupyter-builder>=1.2,<2
 - jupyterlab>=4.6,<5
 - notebook=7
-- nodejs=18
+- nodejs=24
 - numpy
+- python=3.14

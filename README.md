@@ -4,7 +4,7 @@
 [![JupyterLite](https://jupyterlite.rtfd.io/en/latest/_static/badge-launch.svg)](https://ipylab.readthedocs.io/en/latest/lite/lab)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jtpio/ipylab/main?urlpath=lab/tree/examples/widgets.ipynb)
 [![Conda Version](https://img.shields.io/conda/vn/conda-forge/ipylab.svg)](https://anaconda.org/conda-forge/ipylab)
-[![pypi](https://img.shields.io/pypi/v/ipylab.svg)](https://pypi.python.org/pypi/ipylab)
+[![pypi](https://img.shields.io/pypi/v/ipylab.svg)](https://pypi.org/project/ipylab)
 [![npm](https://img.shields.io/npm/v/ipylab.svg)](https://www.npmjs.com/package/ipylab)
 
 Control JupyterLab from Python notebooks.
@@ -45,9 +45,9 @@ Or with [JupyterLite](https://github.com/jupyterlite/jupyterlite):
 
 ![ipytree-example](https://user-images.githubusercontent.com/591645/80026006-b8bb1d80-84e1-11ea-87cc-86495186b938.gif)
 
-### Compatibility with RetroLab
+### Compatibility with Jupyter Notebook
 
-A subset of the features can be used in RetroLab:
+A subset of the features can be used in Jupyter Notebook 7 (RetroLab in this screencast):
 
 ![retrolab-example](https://user-images.githubusercontent.com/591645/141700044-3c39661a-8a9a-4e6b-a031-03724e0df25b.gif)
 
@@ -86,7 +86,7 @@ jupyter lab
 
 ## Contributing
 
-If you would like to contribute to this extension, please refer to the [Contributing Guide](CONTRIBUTING.md).
+If you would like to contribute to this extension, please refer to the [Contributing Guide](https://github.com/jtpio/ipylab/blob/main/CONTRIBUTING.md).
 
 ## Related projects
 

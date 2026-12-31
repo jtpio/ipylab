@@ -125,3 +125,7 @@ dmypy.json
 
 # extension update
 _temp_extension
+
+# JupyterLite build files
+docs/_contents/
+.jupyterlite.doit.db
