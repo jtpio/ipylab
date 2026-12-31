@@ -17,6 +17,8 @@ import { Message, MessageLoop } from '@lumino/messaging';
 
 import { MODULE_NAME, MODULE_VERSION } from '../version';
 
+import { applyLayout } from './utils';
+
 /**
  * The model for a shell.
  */
@@ -114,6 +116,7 @@ export class ShellModel extends WidgetModel {
       luminoWidget.addClass('jp-SideAreaWidget');
     }
 
+    await applyLayout(view);
     this._shell.add(luminoWidget, area, args);
     return luminoWidget.id;
   }

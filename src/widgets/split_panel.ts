@@ -13,6 +13,8 @@ import $ from 'jquery';
 
 import { PanelModel } from './panel';
 
+import { applyLayout } from './utils';
+
 import { MODULE_NAME, MODULE_VERSION } from '../version';
 
 /**
@@ -127,6 +129,20 @@ export class SplitPanelView extends VBoxView {
       const orientation = this.model.get('orientation');
       luminoWidget.orientation = orientation;
     });
+  }
+
+  /**
+   * Create a child view, with its layout already applied.
+   *
+   * @param model The model of the child.
+   * @param options The view options.
+   */
+  async create_child_view(model: any, options?: any): Promise<any> {
+    const view = await super.create_child_view(model, options);
+    if (view instanceof DOMWidgetView) {
+      await applyLayout(view);
+    }
+    return view;
   }
 
   /**
