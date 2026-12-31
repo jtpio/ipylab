@@ -12,7 +12,7 @@ from ._frontend import module_name, module_version
 from .icon import Icon
 
 
-def _noop():
+def _noop(**kwargs):
     pass
 
 
@@ -52,9 +52,11 @@ class CommandRegistry(Widget):
     _model_module = Unicode(module_name).tag(sync=True)
     _model_module_version = Unicode(module_version).tag(sync=True)
 
-    _command_list = List(Unicode, read_only=True).tag(sync=True)
+    _command_list = List(Unicode(), read_only=True).tag(sync=True)
     _commands = List([], read_only=True).tag(sync=True)
-    _execute_callbacks: ClassVar[defaultdict[str, Callable | None]] = defaultdict(_noop)
+    _execute_callbacks: ClassVar[defaultdict[str, Callable]] = defaultdict(
+        lambda: _noop
+    )
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

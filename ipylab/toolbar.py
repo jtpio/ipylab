@@ -18,7 +18,7 @@ class CustomToolbar(Widget):
     _model_module = Unicode(module_name).tag(sync=True)
     _model_module_version = Unicode(module_version).tag(sync=True)
 
-    _toolbar_buttons = List(Unicode, read_only=True).tag(sync=True)
+    _toolbar_buttons = List(Unicode(), read_only=True).tag(sync=True)
     commands = None
 
     def __init__(self, *args, **kwargs):

@@ -18,7 +18,7 @@ class CustomMenu(Widget):
     _model_module = Unicode(module_name).tag(sync=True)
     _model_module_version = Unicode(module_version).tag(sync=True)
 
-    _menu_list = List(Unicode, read_only=True).tag(sync=True)
+    _menu_list = List(Unicode(), read_only=True).tag(sync=True)
     commands = None
 
     def set_command_registry(self, commands: CommandRegistry) -> None:

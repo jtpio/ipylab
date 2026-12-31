@@ -7,6 +7,7 @@ from ipywidgets import Widget, register, widget_serialization
 from traitlets import List, Unicode
 
 from ._frontend import module_name, module_version
+from .widgets import Panel
 
 
 @register
@@ -17,9 +18,7 @@ class Shell(Widget):
 
     _widgets = List([], read_only=True).tag(sync=True)
 
-    def add(
-        self, widget: Widget, area: str, args: dict[str, Any] | None = None
-    ) -> None:
+    def add(self, widget: Panel, area: str, args: dict[str, Any] | None = None) -> None:
         args = args or {}
         serialized_widget = widget_serialization["to_json"](widget, None)
         self.send(
