@@ -4,7 +4,7 @@
 |---------------------------------------------------------------------------- */
 
 /* Default Split Handle Color */
-.jp-JupyterLuminoSplitPanelWidget .p-SplitPanel-handle {
+.jp-JupyterLuminoSplitPanelWidget .lm-SplitPanel-handle {
   background-color: var(--jp-border-color2);
 }
 
@@ -13,8 +13,8 @@
   display: flex;
 }
 
-.jp-SideBar.jp-mod-left .p-mod-closable .p-TabBar-tabCloseIcon,
-.jp-SideBar.jp-mod-right .p-mod-closable .p-TabBar-tabCloseIcon {
+.jp-SideBar.jp-mod-left .lm-mod-closable .lm-TabBar-tabCloseIcon,
+.jp-SideBar.jp-mod-right .lm-mod-closable .lm-TabBar-tabCloseIcon {
   padding: 4px 0 4px 4px;
   background-size: 16px;
   height: 16px;
@@ -23,10 +23,14 @@
   background-position: center;
   background-repeat: no-repeat;
   align-self: center;
+
+  /* Above the overlay that JupyterLab adds to the current tab */
+  position: relative;
+  z-index: 1;
 }
 
-.jp-SideBar.jp-mod-left .p-mod-closable .p-TabBar-tabCloseIcon:hover,
-.jp-SideBar.jp-mod-right .p-mod-closable .p-TabBar-tabCloseIcon:hover {
+.jp-SideBar.jp-mod-left .lm-mod-closable .lm-TabBar-tabCloseIcon:hover,
+.jp-SideBar.jp-mod-right .lm-mod-closable .lm-TabBar-tabCloseIcon:hover {
   background-size: 16px;
   background-image: var(--jp-icon-inverse-close-circle);
 }
