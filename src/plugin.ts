@@ -23,6 +23,7 @@ const EXTENSION_ID = 'ipylab:plugin';
  */
 const extension: JupyterFrontEndPlugin<void> = {
   id: EXTENSION_ID,
+  description: 'Control JupyterLab from Python notebooks',
   autoStart: true,
   requires: [IJupyterWidgetRegistry, IMainMenu, INotebookTracker],
   optional: [ICommandPalette, ILabShell],

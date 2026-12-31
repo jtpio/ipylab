@@ -1,6 +1,6 @@
 # ipylab
 
-![Github Actions Status](https://github.com/jtpio/ipylab/workflows/Build/badge.svg)
+[![Github Actions Status](https://github.com/jtpio/ipylab/workflows/Build/badge.svg)](https://github.com/jtpio/ipylab/actions/workflows/build.yml)
 [![JupyterLite](https://jupyterlite.rtfd.io/en/latest/_static/badge-launch.svg)](https://ipylab.readthedocs.io/en/latest/lite/lab)
 [![Binder](https://mybinder.org/badge_logo.svg)](https://mybinder.org/v2/gh/jtpio/ipylab/main?urlpath=lab/tree/examples/widgets.ipynb)
 [![Conda Version](https://img.shields.io/conda/vn/conda-forge/ipylab.svg)](https://anaconda.org/conda-forge/ipylab)
@@ -84,24 +84,9 @@ jupyter lab
 
 ![ipylab-diagram](./docs/ipylab.png)
 
-## Development
+## Contributing
 
-```bash
-# create a new conda environment
-mamba create -n ipylab -c conda-forge jupyter-packaging nodejs python -y
-
-# activate the environment
-conda activate ipylab
-
-# install the Python package
-python -m pip install -e ".[dev]"
-
-# link the extension files
-jupyter-builder develop . --overwrite
-
-# compile the extension
-jlpm && jlpm run build
-```
+If you would like to contribute to this extension, please refer to the [Contributing Guide](CONTRIBUTING.md).
 
 ## Related projects
 
