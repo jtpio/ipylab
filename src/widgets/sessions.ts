@@ -126,15 +126,15 @@ export class SessionManagerModel extends WidgetModel {
   static model_name = 'SessionManagerModel';
   static model_module = MODULE_NAME;
   static model_module_version = MODULE_VERSION;
-  static view_name: string = null;
-  static view_module: string = null;
+  static view_name: string | null = null;
+  static view_module: string | null = null;
   static view_module_version = MODULE_VERSION;
 
-  private _current_session: Session.IModel | Record<string, unknown>;
-  private _sessions: Session.IManager;
+  private _current_session!: Session.IModel | Record<string, unknown>;
+  private _sessions!: Session.IManager;
   static sessions: Session.IManager;
-  private _shell: JupyterFrontEnd.IShell;
-  private _labShell: ILabShell | null;
+  private _shell!: JupyterFrontEnd.IShell;
+  private _labShell!: ILabShell | null;
   static shell: JupyterFrontEnd.IShell;
   static labShell: ILabShell | null;
 }

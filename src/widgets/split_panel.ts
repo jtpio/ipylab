@@ -25,9 +25,8 @@ class JupyterLuminoSplitPanelWidget extends SplitPanel {
    * @param options The instantiation options for a JupyterLuminoSplitPanelWidget.
    */
   constructor(options: JupyterLuminoWidget.IOptions & SplitPanel.IOptions) {
-    const view = options.view;
-    delete options.view;
-    super(options);
+    const { view, ...panelOptions } = options;
+    super(panelOptions);
     this.addClass('jp-JupyterLuminoSplitPanelWidget');
     this._view = view;
   }
@@ -39,7 +38,7 @@ class JupyterLuminoSplitPanelWidget extends SplitPanel {
    */
   processMessage(msg: Message): void {
     super.processMessage(msg);
-    this._view.processLuminoMessage(msg);
+    this._view?.processLuminoMessage(msg);
   }
 
   /**
@@ -50,13 +49,11 @@ class JupyterLuminoSplitPanelWidget extends SplitPanel {
       return;
     }
     super.dispose();
-    if (this._view) {
-      this._view.remove();
-    }
+    this._view?.remove();
     this._view = null;
   }
 
-  private _view: DOMWidgetView;
+  private _view: DOMWidgetView | null;
 }
 
 /**
@@ -137,7 +134,7 @@ export class SplitPanelView extends VBoxView {
    */
   async render(): Promise<void> {
     super.render();
-    const views = await Promise.all(this.children_views.views);
+    const views = await Promise.all(this.children_views!.views);
     views.forEach(async (view: DOMWidgetView) => {
       this.luminoWidget.addWidget(view.luminoWidget);
     });

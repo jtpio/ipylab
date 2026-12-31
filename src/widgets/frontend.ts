@@ -48,10 +48,10 @@ export class JupyterFrontEndModel extends WidgetModel {
   static model_name = 'JupyterFrontEndModel';
   static model_module = MODULE_NAME;
   static model_module_version = MODULE_VERSION;
-  static view_name: string = null;
-  static view_module: string = null;
+  static view_name: string | null = null;
+  static view_module: string | null = null;
   static view_module_version = MODULE_VERSION;
 
-  private _app: JupyterFrontEnd;
+  private _app!: JupyterFrontEnd;
   static app: JupyterFrontEnd;
 }

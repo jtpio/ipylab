@@ -101,8 +101,8 @@ export class CustomMenuModel extends WidgetModel {
   private createMenuFromSpec(
     title: string,
     spec: any,
-    className: string
-  ): Menu {
+    className?: string
+  ): Menu | null {
     const result = new Menu({ commands: this.commands });
     result.title.label = title;
     if (className) {
@@ -154,8 +154,11 @@ export class CustomMenuModel extends WidgetModel {
     if (this.hasMenu(title)) {
       console.log("menu '" + title + "' already exists.");
     } else {
-      const rank = this.mainMenu.helpMenu.rank - 1;
+      const rank = this.mainMenu.helpMenu.rank! - 1;
       const newMenu = this.createMenuFromSpec(title, spec, className);
+      if (!newMenu) {
+        return;
+      }
       this.mainMenu.addMenu(newMenu, true, { rank });
       Private.customMenus.set(title, newMenu);
       newMenu.activate();
@@ -182,7 +185,7 @@ export class CustomMenuModel extends WidgetModel {
     callBack: (args: ReadonlyJSONObject) => void
   ) {
     if (this.commands.hasCommand(id)) {
-      Private.customCommands.get(id).dispose();
+      Private.customCommands.get(id)?.dispose();
     }
 
     const commandEnabled = (command: IDisposable): boolean => {
@@ -190,10 +193,7 @@ export class CustomMenuModel extends WidgetModel {
     };
 
     const cmd = this.commands.addCommand(id, {
-      caption: null,
       label: label,
-      iconClass: null,
-      icon: null,
       execute: args => {
         if (!this.comm_live) {
           cmd.dispose();
@@ -220,39 +220,43 @@ export class CustomMenuModel extends WidgetModel {
     return CustomMenuModel.mainMenu as MainMenu;
   }
 
-  private get notebookPanel(): NotebookPanel {
+  private get notebookPanel(): NotebookPanel | null {
     return CustomMenuModel.notebookTracker.currentWidget;
   }
 
-  private get activeCell(): Cell {
+  private get activeCell(): Cell | null {
     return CustomMenuModel.notebookTracker.activeCell;
   }
 
   private async _insertInActiveCell(texts: any) {
-    if (!this.activeCell) {
-      await NotebookActions.insertBelow(this.notebookPanel.content);
+    const notebook = this.notebookPanel?.content;
+    if (!notebook) {
+      return;
     }
-    await NotebookActions.focusActiveCell(this.notebookPanel.content, {
+    if (!this.activeCell) {
+      await NotebookActions.insertBelow(notebook);
+    }
+    await NotebookActions.focusActiveCell(notebook, {
       waitUntilReady: true
     });
 
-    if (this.activeCell) {
-      const e = this.activeCell.editor;
-      const startPos = { column: 0, line: 0 };
-      const endPos = {
-        column: e.getLine(e.lineCount - 1).length,
-        line: e.lineCount - 1
-      };
-      e.focus();
-      e.setSelection({ start: startPos, end: endPos });
+    const editor = this.activeCell?.editor;
+    if (editor) {
+      const line = editor.lineCount - 1;
+      const column = editor.getLine(line)?.length ?? 0;
+      editor.focus();
+      editor.setSelection({
+        start: { column: 0, line: 0 },
+        end: { column, line }
+      });
       if (typeof texts === 'string') {
-        e.replaceSelection(texts);
+        editor.replaceSelection?.(texts);
       } else if (typeof texts[Symbol.iterator] === 'function') {
-        e.replaceSelection(texts.join('\n'));
+        editor.replaceSelection?.(texts.join('\n'));
       } else {
-        e.replaceSelection(typeof texts);
+        editor.replaceSelection?.(typeof texts);
       }
-      await NotebookActions.changeCellType(this.notebookPanel.content, 'code');
+      await NotebookActions.changeCellType(notebook, 'code');
     }
   }
 

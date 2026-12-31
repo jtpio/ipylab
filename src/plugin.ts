@@ -32,7 +32,7 @@ const extension: JupyterFrontEndPlugin<void> = {
     registry: IJupyterWidgetRegistry,
     mainMenu: IMainMenu,
     notebookTracker: INotebookTracker,
-    palette: ICommandPalette,
+    palette: ICommandPalette | null,
     labShell: ILabShell | null
   ): void => {
     registry.registerWidget({

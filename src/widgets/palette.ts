@@ -96,13 +96,13 @@ export class CommandPaletteModel extends WidgetModel {
   static model_name = 'CommandPaletteModel';
   static model_module = MODULE_NAME;
   static model_module_version = MODULE_VERSION;
-  static view_name: string = null;
-  static view_module: string = null;
+  static view_name: string | null = null;
+  static view_module: string | null = null;
   static view_module_version = MODULE_VERSION;
 
-  private _palette: ICommandPalette;
+  private _palette!: ICommandPalette | null;
 
-  static palette: ICommandPalette;
+  static palette: ICommandPalette | null;
 }
 
 /**

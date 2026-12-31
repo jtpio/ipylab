@@ -122,10 +122,10 @@ export class CommandRegistryModel extends WidgetModel {
   ): Promise<void> {
     const { id, caption, label, iconClass, icon } = options;
     if (this._commands.hasCommand(id)) {
-      Private.customCommands.get(id).dispose();
+      Private.customCommands.get(id)?.dispose();
     }
 
-    let labIcon: LabIcon | null = null;
+    let labIcon: LabIcon | undefined;
     if (icon) {
       labIcon = (await unpack_models(icon, this.widget_manager))?.labIcon;
     }
@@ -161,7 +161,7 @@ export class CommandRegistryModel extends WidgetModel {
   private _removeCommand(bundle: { id: string }): void {
     const { id } = bundle;
     if (Private.customCommands.has(id)) {
-      Private.customCommands.get(id).dispose();
+      Private.customCommands.get(id)?.dispose();
     }
     const commands = this.get('_commands').slice();
     ArrayExt.removeAllWhere(commands, (w: any) => w.id === id);
@@ -177,11 +177,11 @@ export class CommandRegistryModel extends WidgetModel {
   static model_name = 'CommandRegistryModel';
   static model_module = MODULE_NAME;
   static model_module_version = MODULE_VERSION;
-  static view_name: string = null;
-  static view_module: string = null;
+  static view_name: string | null = null;
+  static view_module: string | null = null;
   static view_module_version = MODULE_VERSION;
 
-  private _commands: CommandRegistry;
+  private _commands!: CommandRegistry;
 
   static commands: CommandRegistry;
 }

@@ -15,8 +15,6 @@
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
-    "strictNullChecks": false,
-    "strictPropertyInitialization": false,
     "target": "ES2018"
   },
   "include": ["src/**/*.ts", "src/**/*.tsx"]

@@ -96,7 +96,7 @@ export class CustomToolbarModel extends WidgetModel {
       return;
     }
 
-    let labIcon: LabIcon = null;
+    let labIcon: LabIcon | undefined;
     if (icon) {
       if (icon.startsWith('IPY_MODEL_')) {
         labIcon = (await unpack_models(icon, this.widget_manager))?.labIcon;
@@ -121,7 +121,7 @@ export class CustomToolbarModel extends WidgetModel {
     if (className) {
       className.split(/\s+/).forEach(button.addClass.bind(button));
     }
-    if (this.toolbar.insertAfter(after, name, button as Widget)) {
+    if (this.toolbar.insertAfter(after!, name, button as Widget)) {
       console.log("button '" + name + "' has been added.");
     }
     Private.customToolbarButtons.set(name, button);
@@ -150,7 +150,7 @@ export class CustomToolbarModel extends WidgetModel {
   }
 
   private get toolbar(): Toolbar {
-    return CustomToolbarModel.notebookTracker.currentWidget.toolbar;
+    return CustomToolbarModel.notebookTracker.currentWidget!.toolbar;
   }
 
   static serializers: ISerializers = {
