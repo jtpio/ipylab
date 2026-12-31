@@ -3,6 +3,7 @@
 
 from ipywidgets import VBox, Widget, register, widget_serialization
 from traitlets import Bool, Dict, Instance, Unicode
+
 from ._frontend import module_name, module_version
 from .icon import Icon
 
@@ -47,5 +48,5 @@ class SplitPanel(Panel):
 
     orientation = Unicode("vertical").tag(sync=True)
 
-    def addWidget(self, widget):
-        self.children = list(self.children) + [widget]
+    def addWidget(self, widget: Widget) -> None:
+        self.children = [*self.children, widget]

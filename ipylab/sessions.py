@@ -1,13 +1,11 @@
-#!/usr/bin/env python
-# coding: utf-8
-
 # Copyright (c) ipylab contributors.
 # Distributed under the terms of the Modified BSD License.
 
 import asyncio
+from typing import Any
 
-from ipywidgets import CallbackDispatcher, Widget, register, widget_serialization
-from traitlets import List, Unicode, Dict
+from ipywidgets import CallbackDispatcher, Widget, register
+from traitlets import Dict, List, Unicode
 
 from ._frontend import module_name, module_version
 
@@ -36,15 +34,15 @@ class SessionManager(Widget):
             self._refreshed_event.set()
             self._on_refresh_callbacks()
 
-    async def refresh_running(self):
+    async def refresh_running(self) -> None:
         """Force a call to refresh running sessions
 
-        Resolved when `SessionManager.runnigSession` resolves
+        Resolved when `SessionManager.refreshRunning` resolves
         """
         self.send({"func": "refreshRunning"})
         self._refreshed_event = asyncio.Event()
         await self._refreshed_event.wait()
 
-    def running(self):
+    def running(self) -> list[dict[str, Any]]:
         """List all running sessions managed in the manager"""
         return self.sessions

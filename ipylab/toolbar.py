@@ -1,11 +1,15 @@
 # Copyright (c) ipylab contributors.
 # Distributed under the terms of the Modified BSD License.
 
+from collections.abc import Callable
+from typing import Any
+
 from ipywidgets import Widget, register
 from traitlets import List, Unicode
+
 from ._frontend import module_name, module_version
-from .icon import Icon
 from .commands import CommandRegistry
+from .icon import Icon
 
 
 @register
@@ -21,7 +25,7 @@ class CustomToolbar(Widget):
         super().__init__(*args, **kwargs)
         self.on_msg(self._on_frontend_msg)
 
-    def set_command_registry(self, commands: CommandRegistry):
+    def set_command_registry(self, commands: CommandRegistry) -> None:
         if self.commands is not None:
             raise ValueError("Cannot set command registry twice")
         self.commands = commands
@@ -31,18 +35,18 @@ class CustomToolbar(Widget):
 
     def add_button(
         self,
-        name,
-        execute,
-        args=None,
-        iconClass=None,
-        icon=None,
-        label=None,
-        after=None,
-        tooltip=None,
-        className=None,
+        name: str,
+        execute: str | Callable,
+        args: dict[str, Any] | None = None,
+        iconClass: str | None = None,
+        icon: Icon | str | None = None,
+        label: str | None = None,
+        after: str | None = None,
+        tooltip: str | None = None,
+        className: str | None = None,
     ) -> None:
         if name in self._toolbar_buttons:
-            raise Exception(f"Button {name} is already registered")
+            raise ValueError(f"Button {name} is already registered")
         iconMsg = None
         if isinstance(icon, Icon):
             iconMsg = f"IPY_MODEL_{icon.model_id}"
@@ -73,9 +77,9 @@ class CustomToolbar(Widget):
             }
         )
 
-    def remove_button(self, name) -> None:
+    def remove_button(self, name: str) -> None:
         if name not in self._toolbar_buttons:
-            raise Exception(f"unknown button {name}")
+            raise ValueError(f"unknown button {name}")
         self.send(
             {
                 "func": "removeToolbarButton",
@@ -85,5 +89,5 @@ class CustomToolbar(Widget):
             }
         )
 
-    def list_toolbar_buttons(self):
+    def list_toolbar_buttons(self) -> list[str]:
         return self._toolbar_buttons

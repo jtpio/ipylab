@@ -31,6 +31,7 @@ dynamic = ["version", "description", "authors", "urls", "keywords"]
 dev = [
     "jupyterlab>=4.6.0,<5",
     "jupyter-builder>=1.2.0,<2",
+    "ruff",
 ]
 
 [tool.hatch.version]
@@ -82,3 +83,10 @@ before-build-python = ["jlpm clean:all"]
 
 [tool.check-wheel-contents]
 ignore = ["W002"]
+
+[tool.ruff.lint]
+exclude = ["*.ipynb"]
+select = ["A", "B", "E", "F", "I", "RUF", "SIM", "UP", "W"]
+
+[tool.ruff.format]
+exclude = ["*.ipynb"]

@@ -1,20 +1,19 @@
-#!/usr/bin/env python
-# coding: utf-8
-
 # Copyright (c) ipylab contributors.
 # Distributed under the terms of the Modified BSD License.
 
 import asyncio
+from collections.abc import Callable
+from typing import Any
 
 from ipywidgets import CallbackDispatcher, Widget, register, widget_serialization
 from traitlets import Instance, Unicode
-from ._frontend import module_name, module_version
 
+from ._frontend import module_name, module_version
 from .commands import CommandRegistry
 from .menu import CustomMenu
-from .toolbar import CustomToolbar
-from .shell import Shell
 from .sessions import SessionManager
+from .shell import Shell
+from .toolbar import CustomToolbar
 
 
 @register
@@ -51,8 +50,8 @@ class JupyterFrontEnd(Widget):
             self._ready_event.set()
             self._on_ready_callbacks()
 
-    async def ready(self):
+    async def ready(self) -> None:
         await self._ready_event.wait()
 
-    def on_ready(self, callback, remove=False):
+    def on_ready(self, callback: Callable[[], Any], remove: bool = False) -> None:
         self._on_ready_callbacks.register_callback(callback, remove)

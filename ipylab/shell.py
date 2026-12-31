@@ -1,8 +1,11 @@
 # Copyright (c) ipylab contributors.
 # Distributed under the terms of the Modified BSD License.
 
+from typing import Any
+
 from ipywidgets import Widget, register, widget_serialization
 from traitlets import List, Unicode
+
 from ._frontend import module_name, module_version
 
 
@@ -14,7 +17,9 @@ class Shell(Widget):
 
     _widgets = List([], read_only=True).tag(sync=True)
 
-    def add(self, widget, area, args=None):
+    def add(
+        self, widget: Widget, area: str, args: dict[str, Any] | None = None
+    ) -> None:
         args = args or {}
         serialized_widget = widget_serialization["to_json"](widget, None)
         self.send(
@@ -28,7 +33,7 @@ class Shell(Widget):
             }
         )
 
-    def expand_left(self):
+    def expand_left(self) -> None:
         self.send(
             {
                 "func": "expandLeft",
@@ -36,7 +41,7 @@ class Shell(Widget):
             }
         )
 
-    def expand_right(self):
+    def expand_right(self) -> None:
         self.send(
             {
                 "func": "expandRight",
