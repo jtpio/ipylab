@@ -4,7 +4,8 @@ channels:
 dependencies:
 - bqplot=0.12
 - ipytree=0.2
-- jupyterlab=4
+- jupyter-builder>=1.2,<2
+- jupyterlab>=4.6,<5
 - notebook=7
 - nodejs=18
 - numpy

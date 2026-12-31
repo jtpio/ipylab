@@ -97,7 +97,7 @@ conda activate ipylab
 python -m pip install -e ".[dev]"
 
 # link the extension files
-jupyter labextension develop . --overwrite
+jupyter-builder develop . --overwrite
 
 # compile the extension
 jlpm && jlpm run build
