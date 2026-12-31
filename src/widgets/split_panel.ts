@@ -82,7 +82,7 @@ export class SplitPanelModel extends PanelModel {
   static model_module_version = MODULE_VERSION;
   static view_name = 'SplitPanelView';
   static view_module = MODULE_NAME;
-  static view_module_name = MODULE_VERSION;
+  static view_module_version = MODULE_VERSION;
 }
 
 /**

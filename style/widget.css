@@ -24,7 +24,9 @@
   background-repeat: no-repeat;
   align-self: center;
 
-  /* Above the overlay that JupyterLab adds to the current tab */
+  /*
+   * Above the overlay that JupyterLab adds to the current tab
+   */
   position: relative;
   z-index: 1;
 }

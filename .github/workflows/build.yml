@@ -88,3 +88,6 @@ jobs:
       - uses: actions/checkout@v7
       - uses: jupyterlab/maintainer-tools/.github/actions/base-setup@v1
       - uses: jupyterlab/maintainer-tools/.github/actions/check-links@v1
+        with:
+          # Not on the main branch until the file is merged
+          ignore_links: https://github.com/jtpio/ipylab/blob/main/CONTRIBUTING.md

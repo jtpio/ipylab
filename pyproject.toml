@@ -42,7 +42,7 @@ fields = ["description", "authors", "urls", "keywords"]
 
 [tool.hatch.build.targets.sdist]
 artifacts = ["ipylab/labextension"]
-exclude = [".github", "binder"]
+exclude = [".github", ".binder"]
 
 [tool.hatch.build.targets.wheel.shared-data]
 "ipylab/labextension" = "share/jupyter/labextensions/ipylab"
